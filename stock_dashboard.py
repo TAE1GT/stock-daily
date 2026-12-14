@@ -3608,6 +3608,9 @@ def live_loop(minutes=340, every=300):
     import subprocess
     import time as _t
     sh = lambda *a: subprocess.run(a, check=False, capture_output=True, text=True)
+    if datetime.now().weekday() >= 5:
+        print("주말이라 장중 시세를 올리지 않습니다.", flush=True)
+        return
     lst = listing_mobile_api()
     codes = [c for c in lst.index if re.fullmatch(r"\d{5}[0-9A-Z]", str(c))]
     try:
@@ -4447,6 +4450,28 @@ tr.clk{cursor:pointer} tr.clk:hover td{background:var(--sunk)}
 .ht2.rg{display:grid;gap:1px}.ht2.rg small{font-size:11.5px;font-weight:800}.ht2.home{outline:2px solid var(--ink)}
 .prow.ldr{grid-template-columns:26px minmax(0,1fr) 62px 58px}
 @media(max-width:340px){.prow.ldr{grid-template-columns:22px minmax(0,1fr) 56px}.prow.ldr .pt:last-of-type{display:none}}
+
+.trfold{margin:10px 0 4px;border:1px solid var(--line);border-radius:14px;padding:8px 12px;background:var(--surface)}
+.trfold>summary{cursor:pointer;font-weight:800;font-size:14.5px;padding:4px 0}
+.trhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin:6px 0}
+.trhead>div:first-child{display:grid}.trhead b{font-size:19px;font-weight:900}.trhead small{font-size:12px}
+.trspan{display:flex;gap:4px}.trspan button{font:inherit;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.trspan button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.trsvg{display:block}
+.trchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.trchips>*{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.trchips>* i{width:9px;height:9px;border-radius:50%;background:var(--c)}.trchips>.on{color:var(--ink);font-weight:700;border-color:var(--c)}
+.trtab{display:grid;gap:2px;font-size:13px;margin-top:4px}
+.trtab>div{display:grid;grid-template-columns:minmax(0,1fr) auto 64px;gap:8px;align-items:baseline;padding:4px 0;border-top:1px dashed var(--line)}
+.trtab>div>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trtab>div>b{text-align:right}
+@media(max-width:360px){.trtab>div{grid-template-columns:minmax(0,1fr) 58px}.trtab>div>span.vl{display:none}}
+
+.trnow{display:flex;flex-wrap:wrap;gap:8px 22px;margin:6px 0}.trnow>div{display:grid}.trnow b{font-size:18px;font-weight:900}.trnow small{font-size:12px}
+.trspan{align-items:center;margin-bottom:4px}.trspan .vl{font-size:11.5px;margin-left:4px}
+.hspk{display:flex;align-items:center;gap:8px}.hspk small{font-size:11.5px}
+.h7{margin-top:12px}.h7tab{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:4px;text-align:center}
+.h7tab>div{display:grid;padding:4px 0;border-radius:8px;background:var(--sunk);min-width:0;overflow:hidden}.h7tab b{font-size:11.5px;letter-spacing:-.03em}.h7tab small{font-size:10px}
+@media(max-width:420px){.h7tab small:last-child{display:none}.h7tab b{font-size:10.5px}}
 </style>
 </head>
 <body class="__LOCKED__">
@@ -5229,6 +5254,90 @@ function renderRE(){
 }
 document.addEventListener('click',e=>{const z=e.target.closest('[data-zone]');if(z){openZone(z.dataset.zone);return;}});
 document.addEventListener('change',e=>{const c=e.target.closest('[data-reck]');if(!c)return;const k=reck();k[c.dataset.reck]=c.checked;try{localStorage.setItem('re-check',JSON.stringify(k));}catch(_){}});
+
+/* ───── 내 종목: 최근 N거래일 '종가 기준' 수익률 추이 (지금 수익률은 위 목록에서 실시간) ───── */
+const TPAL=['#d42a3c','#1d5bd8','#0f766e','#b7791f','#7c3aed','#db2777','#0891b2','#65a30d'];
+let TSPAN=(()=>{try{const v=+localStorage.getItem('trend-days');return [7,14,30].includes(v)?v:7;}catch(_){return 7;}})();
+let TSEL=null;
+const md=d=>d.slice(5).replace('-','/');
+async function closeSeries(h,n){
+  const f=await loadStock(h.code).catch(()=>null);if(!f||!f.s||!f.s.c)return null;
+  const pts=f.s.d.map((d,j)=>[d,f.s.c[j]]).filter(p=>p[1]>0&&p[0]<=D.asof);
+  return pts.length?pts:null;
+}
+let TCACHE={k:null,v:null};
+async function trendData(){
+  const L=loadH();if(!L.length)return null;
+  const key=JSON.stringify([L.map(h=>[h.code,h.qty,h.avg]),TSPAN,D.asof]);if(TCACHE.k===key)return TCACHE.v;
+  const v=await trendData0(L);TCACHE={k:key,v};return v;
+}
+async function trendData0(L){
+  const all=await Promise.all(L.map(h=>closeSeries(h)));
+  const items=[];L.forEach((h,i)=>{if(all[i])items.push({h,name:NAMES[h.code]||h.code,pts:all[i]});});
+  if(!items.length)return null;
+  const kr=items.filter(x=>/^\d/.test(x.h.code)),base=kr.length?kr:items;
+  const dates=[...new Set(base.flatMap(x=>x.pts.map(p=>p[0])))].sort().slice(-TSPAN);
+  const at=(x,d)=>{let v=null;for(const p of x.pts){if(p[0]<=d)v=p[1];else break;}return v;};
+  items.forEach(x=>{x.px=dates.map(d=>at(x,d));x.r=x.px.map(p=>p?(p/x.h.avg-1)*100:null);x.v=x.px.map(p=>p?p*x.h.qty:null);x.cost=x.h.avg*x.h.qty;
+    const f=x.r.find(v=>v!=null),l=[...x.r].reverse().find(v=>v!=null);x.d=(f!=null&&l!=null)?l-f:null;x.now=[...x.v].reverse().find(v=>v!=null)||0;});
+  const tot=dates.map((d,k)=>{let v=0,c=0;items.forEach(x=>{if(x.v[k]!=null){v+=x.v[k];c+=x.cost;}});return c?(v/c-1)*100:null;});
+  const amt=dates.map((d,k)=>items.reduce((s,x)=>s+(x.v[k]!=null?x.v[k]-x.cost:0),0));
+  return {dates,items,tot,amt};
+}
+function lineSVG(dates,series,opt={}){
+  const W=600,H=opt.h||220,pl=8,pr=52,pt=opt.labels?22:12,pb=24,n=dates.length;
+  const vals=series.flatMap(s=>s.r).filter(v=>v!=null);if(!vals.length)return '';
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(opt.zero!==false){lo=Math.min(lo,0);hi=Math.max(hi,0);}
+  const pad=(hi-lo)*.12||1;lo-=pad;hi+=pad;
+  const X=i=>pl+(n<=1?.5:i/(n-1))*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
+  let g=ticks(lo,hi,4).map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" ${Math.abs(v)<1e-9?'stroke-width="1.8"':''}/><text x="${W-pr+4}" y="${Y(v)+4}" font-size="11" fill="var(--muted)">${v>0?'+':''}${+v.toFixed(1)}%</text>`).join('');
+  series.slice().reverse().forEach(s=>{let d='',pen=false;s.r.forEach((v,i)=>{if(v==null){pen=false;return;}d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1);pen=true;});
+    g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w}" stroke-linejoin="round"/>`;
+    if(s.dots)s.r.forEach((v,i)=>{if(v!=null)g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="${s.w+.8}" fill="${s.c}"/>`;});
+    if(opt.labels&&s.dots)s.r.forEach((v,i)=>{if(v!=null)g+=`<text x="${X(i)}" y="${Y(v)-8}" font-size="11.5" font-weight="700" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" fill="${v>=0?'var(--up)':'var(--down)'}">${v>0?'+':''}${v.toFixed(1)}</text>`;});});
+  const step=n<=8?1:Math.ceil(n/6);
+  g+=dates.map((d,i)=>(i%step===0||i===n-1)?`<text x="${X(i)}" y="${H-6}" font-size="11" fill="var(--muted)" text-anchor="${i===0?'start':i===n-1?'end':'middle'}">${md(d)}</text>`:'').join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" class="trsvg">${g}</svg>`;
+}
+function nowTotal(){let v=0,c=0;loadH().forEach(h=>{if(snapOf(h.code)){const r=analyzeHolding(h.code,h.qty,h.avg);v+=r.val;c+=r.avg*r.qty;}});return c?{r:(v/c-1)*100,amt:v-c}:null;}
+function miniSpk(r){const v=r.filter(x=>x!=null);if(v.length<2)return '';const W=90,H=24,lo=Math.min(...v),hi=Math.max(...v),X=i=>i/(r.length-1)*W,Y=x=>H-2-(x-lo)/((hi-lo)||1)*(H-4);
+  let d='',pen=false;r.forEach((x,i)=>{if(x==null){pen=false;return;}d+=(pen?'L':'M')+X(i).toFixed(1)+','+Y(x).toFixed(1);pen=true;});
+  return `<svg viewBox="0 0 ${W} ${H}" width="90" height="24"><path d="${d}" fill="none" stroke="${v[v.length-1]>=v[0]?'var(--up)':'var(--down)'}" stroke-width="1.8"/></svg>`;}
+async function fillTrends(){
+  const boxes=[...document.querySelectorAll('.trendbox')],spks=[...document.querySelectorAll('[data-spk]')];if(!boxes.length&&!spks.length)return;
+  boxes.forEach(b=>{if(!b.dataset.ok)b.innerHTML='<p class="vl" style="padding:20px 0;text-align:center">종가 기준 수익률 불러오는 중…</p>';});
+  const T=await trendData();
+  spks.forEach(s=>{const x=T&&T.items.find(i=>i.h.code===s.dataset.spk);if(!x)return;const f=x.r.find(v=>v!=null),l=[...x.r].reverse().find(v=>v!=null);
+    s.innerHTML=`${miniSpk(x.r)}<small class="vl tn">${TSPAN}일 종가 ${pctS(f,1)} → ${pctS(l,1)}</small>`;});
+  boxes.forEach(b=>{
+    if(!T){b.innerHTML='<p class="vl" style="text-align:left">종가 자료가 없습니다.</p>';return;}
+    const byVal=T.items.slice().sort((a,b)=>b.now-a.now);if(!TSEL)TSEL=[];
+    const sel=TSEL.filter(c=>T.items.some(x=>x.h.code===c)),N=nowTotal();
+    const t0=T.tot[0],t1=T.tot[T.tot.length-1];
+    const series=[{name:'전체',c:'var(--ink)',r:T.tot,w:3,dots:true},...T.items.filter(x=>sel.includes(x.h.code)).map(x=>({c:TPAL[sel.indexOf(x.h.code)%TPAL.length],r:x.r,w:1.6}))];
+    const rows=T.items.slice().sort((a,b)=>(b.d??-999)-(a.d??-999));
+    b.dataset.ok=1;
+    b.innerHTML=`<div class="trnow tn">${N?`<div><small class="vl">지금 수익률 ${esc(liveBadge().includes('실시간')?'(실시간)':'(전일 종가)')}</small><b class="${N.r>=0?'upc':'downc'}">${pctS(N.r,1)}</b><small class="${N.amt>=0?'upc':'downc'}">${N.amt>=0?'+':''}${f0(N.amt)}원</small></div>`:''}
+        <div><small class="vl">${TSPAN}거래일 종가 기준 ${md(T.dates[0])} → ${md(T.dates[T.dates.length-1])}</small><b>${pctS(t0,1)} → ${pctS(t1,1)}</b><small class="${t1-t0>=0?'upc':'downc'}">${t1-t0>=0?'+':''}${(t1-t0).toFixed(1)}%p</small></div></div>
+      <div class="trspan">${[[7,'7일'],[14,'14일'],[30,'30일']].map(([v,l])=>`<button class="${v===TSPAN?'on':''}" data-tspan="${v}">${l}</button>`).join('')}<span class="vl">거래일 · 매일 종가</span></div>
+      ${lineSVG(T.dates,series,{labels:TSPAN<=14})}
+      <div class="trchips"><span style="--c:var(--ink)" class="on"><i></i>전체</span><span class="vl" style="border:0;padding:3px 0">종목을 누르면 선 추가 →</span>${byVal.map(x=>{const k=sel.indexOf(x.h.code);return `<button data-tsel="${esc(x.h.code)}" class="${k>=0?'on':''}" style="--c:${k>=0?TPAL[k%TPAL.length]:'var(--line)'}"><i></i>${esc(x.name)}</button>`;}).join('')}</div>
+      <details class="mini-fold"><summary>종목별 ${TSPAN}일 변화 보기</summary><div class="trtab tn">${rows.map(x=>{const f=x.r.find(v=>v!=null),l=[...x.r].reverse().find(v=>v!=null);return `<div><span>${esc(x.name)}</span><span class="vl">${pctS(f,1)} → <b class="${l>=0?'upc':'downc'}">${pctS(l,1)}</b></span><b class="${(x.d||0)>=0?'upc':'downc'}">${x.d==null?'-':(x.d>=0?'+':'')+x.d.toFixed(1)+'%p'}</b></div>`;}).join('')}</div></details>
+      <p class="vl" style="text-align:left;margin:4px 0 0">그래프는 매일 <b>종가</b>로 계산한 수익률(종가 ÷ 지금 평단 − 1)입니다. 장중 움직임은 넣지 않고, 지금 수익률은 위 숫자와 종목 목록에서 실시간으로 봅니다. 기간 중 수량·평단은 지금과 같다고 가정합니다.</p>`;
+  });
+}
+async function fillHold7(h){
+  const box=document.getElementById('h7');if(!box)return;
+  const pts=await closeSeries(h);if(!pts){box.innerHTML='';return;}
+  const p=pts.slice(-7),r=p.map(x=>(x[1]/h.avg-1)*100);
+  box.innerHTML=`<div class="lbl">📊 최근 7거래일 종가 기준 수익률</div>${lineSVG(p.map(x=>x[0]),[{c:'var(--ink)',r,w:2.6,dots:true}],{labels:true,h:180,zero:false})}
+    <div class="h7tab tn">${p.map((x,i)=>`<div><small class="vl">${md(x[0])}</small><b class="${r[i]>=0?'upc':'downc'}">${pctS(r[i],1)}</b><small class="vl">${f0(x[1])}</small></div>`).join('')}</div>`;
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-tspan]');if(s){TSPAN=+s.dataset.tspan;try{localStorage.setItem('trend-days',TSPAN);}catch(_){}document.querySelectorAll('.trendbox').forEach(b=>delete b.dataset.ok);fillTrends();return;}
+  const t=e.target.closest('[data-tsel]');if(t){const c=t.dataset.tsel;TSEL=TSEL||[];TSEL=TSEL.includes(c)?TSEL.filter(x=>x!==c):[...TSEL,c];fillTrends();}
+});
+const trendCard=()=>`<details class="trfold" open><summary>📈 종가 기준 수익률 추이</summary><div class="trendbox"></div></details>`;
 /* ───── 매매 포인트 ───── */
 function planStat(k){const P_=D.bt&&D.bt.plan&&D.bt.plan[k];if(!P_)return '';
   return `<p class="pstat tn">과거 ${D.bt.start}~${D.bt.end}에 이 규칙대로 했다면: 체결 ${P_.fill}% · 거래당 평균 <b class="${P_.avg>=0?'pos':'neg'}">${pctS(P_.avg,2)}</b> · 승률 ${P_.win}% · 평균 ${P_.days}일 보유 <span class="vl">(비용 차감 · 그냥 다음 날 시가에 사서 5일 보유 ${P_.base==null?'-':pctS(P_.base,2)})</span></p>`;}
@@ -5721,13 +5830,14 @@ function findCode(q){q=q.trim();if(!q)return null;if(NAMES[q])return q;
 
 let LIVE=null;
 const todayStr=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
-const livePx=code=>LIVE&&LIVE.date===todayStr()&&LIVE.d[code]?LIVE.d[code]:null;
+const isWeekday=()=>{const w=new Date().getDay();return w>=1&&w<=5;};
+const livePx=code=>LIVE&&isWeekday()&&LIVE.date===todayStr()&&LIVE.d[code]?LIVE.d[code]:null;
 async function pollLive(){
   if(!window.LIVE_URL||document.hidden)return;
   try{const r=await fetch(window.LIVE_URL+'?t='+Math.floor(Date.now()/60000),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
     if(!LIVE||j.at!==LIVE.at){LIVE=j;if(loadH().length)rerender();}}catch(_){}
 }
-function liveBadge(){const L=LIVE&&LIVE.date===todayStr();return `<span class="livebadge ${L?'on':''}">${L?`⚡ 실시간 ${esc(LIVE.at)} 기준`:`${esc(D.asof.slice(5))} 종가 기준`}</span>`;}
+function liveBadge(){const L=LIVE&&isWeekday()&&LIVE.date===todayStr();return `<span class="livebadge ${L?'on':''}">${L?`⚡ 실시간 ${esc(LIVE.at)} 기준`:`${esc(D.asof.slice(5))} 종가 기준`}</span>`;}
 function analyzeHolding(code,qty,avg){
   let [name,mk,c,chg,ma20,ma60,slope,bbu,bbl,rsi,atr0,h0,h1,hi20,lo20,hi60,res,sup,pick,rs,fhi,flo,fup,patt]=snapOf(code);
   const c0=c,chg0=chg,lp=livePx(code);
@@ -5851,7 +5961,8 @@ let CHECK=null;
 const isSaved=code=>loadH().some(h=>h.code===code);
 function openHold(h){
   const saved=loadH().some(x=>x.id===hid(h));
-  openSheet(holdCard(h,saved)+`<div class="hchart"><div class="lbl">📈 차트 <span class="vl">목표·손절선은 보유 기준</span></div><div class="chartbox"></div></div><div id="hent"></div>`);
+  openSheet(holdCard(h,saved)+`<div id="h7" class="h7"></div><div class="hchart"><div class="lbl">📈 차트 <span class="vl">목표·손절선은 보유 기준</span></div><div class="chartbox"></div></div><div id="hent"></div>`);
+  fillHold7(h);
   const r=snapOf(h.code)?analyzeHolding(h.code,h.qty,h.avg):null;
   drawLazy(h.code,r?{t1:r.t1,t2:r.t2,stop:r.stop}:{}).then(f=>{
     const box=document.getElementById('hent');if(!box)return;
@@ -5865,11 +5976,11 @@ function renderMine(){
   let tot=0,cost=0;list.forEach(h=>{if(snapOf(h.code)){const r=analyzeHolding(h.code,h.qty,h.avg);tot+=r.val;cost+=r.avg*r.qty;}else if(AI_URL&&!PENDING[h.code])setTimeout(()=>fetchSnap(h.code),0);});
   const pl=tot-cost;
   box.innerHTML=`${liveBadge()}<div class="msum tn"><span>저장 ${list.length}종목</span><span>평가 ${f0(tot)}원</span><b class="${pl>=0?'upc':'downc'}">${pl>=0?'+':''}${f0(pl)}원</b></div>
-    ${sortBar()}${groupedHTML(list,true)}
+    ${trendCard()}${sortBar()}${groupedHTML(list,true)}
     <button class="btn ai allai" data-allai="1">🤖 내 종목 전체 AI 점검 (최근 뉴스로 지속 투자 판단)</button>${cfgHTML()}
     <p class="vl" style="text-align:left;margin-top:6px">종목을 누르면 자세한 점검이 열리고, ✕를 누르면 목록에서 지워집니다.</p>`;
 }
-function rerender(){renderMine();if(location.hash==='#home'||location.hash===''||!location.hash)renderHome();}
+function rerender(){renderMine();if(location.hash==='#home'||location.hash===''||!location.hash)renderHome();setTimeout(fillTrends,0);}
 function stateWeather(){const R=D.risk;if(!R)return null;const s=R.score,u=R.up;
   if(s>=75)return ['⛈️','폭풍','bad'];if(s>=50)return u>=35?['🌦️','비 그칠 조짐','mid']:['🌧️','비','bad'];if(s>=25)return ['⛅','구름','mid'];return u>=35?['☀️','맑음','ok']:['🌤️','대체로 맑음','ok'];}
 /* 오늘 예보 = 밤사이 해외시장으로 본 '오늘' · 상태 = 어제까지 며칠간의 흐름 */
@@ -5929,7 +6040,7 @@ function holdRowHTML(h,del){
       <span class="pn"><b>${esc(r.name)}</b><small class="tn">${fq(h.qty)}주 · 평단 ${f0(r.avg)} · 현재 ${f0(r.c)}</small></span>
       <span class="mpl tn"><b class="${r.pl>=0?'upc':'downc'}">${pctS(r.pl,1)}</b><small class="${r.plAmt>=0?'upc':'downc'}">${r.plAmt>=0?'+':''}${f0(r.plAmt)}원</small><small class="${(r.chg||0)>=0?'upc':'downc'}">오늘 ${pctS(r.chg||0,1)}</small></span>
       <span class="chip ${kj.c==='bad'?'no':kj.c}">${kj.v}</span>
-      <span class="hfull">${progBar(st)}<span class="hlv tn">목표 <b class="upc">${f0(r.t1)}</b> (${pctS(st.toT,1)}) · 손절 <b class="downc">${f0(r.stop)}</b> (−${st.toS.toFixed(1)}%)${kj.news?` · 뉴스 ${kj.news}`:''}</span>
+      <span class="hfull"><span class="hspk" data-spk="${esc(h.code)}"></span>${progBar(st)}<span class="hlv tn">목표 <b class="upc">${f0(r.t1)}</b> (${pctS(st.toT,1)}) · 손절 <b class="downc">${f0(r.stop)}</b> (−${st.toS.toFixed(1)}%)${kj.news?` · 뉴스 ${kj.news}`:''}</span>
         ${st.al.map(a=>`<span class="alrt ${a[0]}">${a[1]} ${a[2]}</span>`).join('')}</span></button>
     ${del?`<button class="del" data-rm="${id}" aria-label="${esc(r.name)} 삭제">✕</button>`:''}</div>`;
 }
@@ -5986,7 +6097,7 @@ function myHomeHTML(){
   const alerts=rows.filter(x=>x.s&&x.s.al.length);
   return `<div class="card wide mine1"><div class="ch"><h3>💼 내 종목 ${alerts.length?`<span class="abadge">🔔 ${alerts.length}</span>`:''}</h3><a class="more" href="#mine">＋ 추가 · 관리</a></div>${liveBadge()}
     ${alerts.length?`<div class="alist">${alerts.map(x=>`<button class="alrow ${x.s.al[0][0]}" data-hold="${hid(x.h)}"><b>${esc(NAMES[x.h.code]||x.h.code)}</b>${x.s.al.map(a=>`<span>${a[1]} ${a[2]}</span>`).join('')}</button>`).join('')}</div>`:'<p class="vl" style="text-align:left;margin:0 0 8px">지금은 목표가 근접·손절가 근접 종목이 없습니다.</p>'}
-    ${sortBar()}${groupedHTML(rows.map(x=>x.h),false)}
+    ${trendCard()}${sortBar()}${groupedHTML(rows.map(x=>x.h),false)}
     <button class="btn ai allai" data-allai="1">🤖 내 종목 전체 AI 점검 (최근 뉴스로 지속 투자 판단)</button>${cfgHTML()}</div>`;
 }
 function renderHome(){
@@ -6038,8 +6149,8 @@ function route(){
   const tabKey=id==='guideview'||id==='reviewview'?'more':id==='v-yt'?'picks':id.replace('v-','');
   document.querySelectorAll('#tabbar a').forEach(a=>a.classList.toggle('on',a.dataset.v===tabKey));
   if(sheet.open)sheet.close();
-  if(id==='v-home')renderHome();
-  else if(id==='v-mine')renderMine();
+  if(id==='v-home'){renderHome();setTimeout(fillTrends,0);}
+  else if(id==='v-mine'){renderMine();setTimeout(fillTrends,0);}
   else if(id==='v-yt')renderYt();
   else if(id==='v-re')renderRE();
   else if(id==='reviewview')renderReview();
