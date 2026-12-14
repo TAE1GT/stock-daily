@@ -10,6 +10,12 @@ on:
     - cron: "5 22 * * 0-4"
     - cron: "30 22 * * 0-4"
   workflow_dispatch:           # Actions 탭에서 수동 실행 버튼
+  push:                        # 프로그램·종목 목록을 고쳐 올리면 바로 실행
+    branches: [main]
+    paths:
+      - "stock_dashboard.py"
+      - "watchlist.json"
+      - ".github/workflows/daily.yml"
 
 permissions:
   contents: write              # 매일 예측 기록(history 폴더)을 저장소에 저장
