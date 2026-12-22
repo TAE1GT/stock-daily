@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
- <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCadSWH0pDXxEatvLHEHCWlg"/>
- <id>yt:channel:adSWH0pDXxEatvLHEHCWlg</id>
- <yt:channelId>adSWH0pDXxEatvLHEHCWlg</yt:channelId>
- <title>한균수의 주식사용설명서</title>
- <link rel="alternate" href="https://www.youtube.com/channel/UCadSWH0pDXxEatvLHEHCWlg"/>
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?playlist_id=UUadSWH0pDXxEatvLHEHCWlg"/>
+ <id>yt:playlist:UUadSWH0pDXxEatvLHEHCWlg</id>
+ <yt:playlistId>UUadSWH0pDXxEatvLHEHCWlg</yt:playlistId>
+ <yt:channelId>UCadSWH0pDXxEatvLHEHCWlg</yt:channelId>
+ <title>Uploads from 한균수의 주식사용설명서</title>
  <author>
   <name>한균수의 주식사용설명서</name>
   <uri>https://www.youtube.com/channel/UCadSWH0pDXxEatvLHEHCWlg</uri>
  </author>
- <published>2019-02-11T00:52:27+00:00</published>
+ <published>2020-02-23T08:00:00+00:00</published>
  <entry>
   <id>yt:video:btfEYtRydl8</id>
   <yt:videoId>btfEYtRydl8</yt:videoId>
@@ -32,8 +32,8 @@
 더넥스트3000, 한솔산은 유사투자자문업 신고 업체로서 개별적인 투자 자문 및 일임 업무를 수행하지 않습니다.
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
-    <media:starRating count="670" average="5.00" min="1" max="5"/>
-    <media:statistics views="22502"/>
+    <media:starRating count="672" average="5.00" min="1" max="5"/>
+    <media:statistics views="22565"/>
    </media:community>
   </media:group>
  </entry>
@@ -100,7 +100,7 @@ https://www.youtube.com/watch?v=kMxqKI3djnY
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="700" average="5.00" min="1" max="5"/>
-    <media:statistics views="27776"/>
+    <media:statistics views="27799"/>
    </media:community>
   </media:group>
  </entry>
@@ -138,7 +138,7 @@ https://www.youtube.com/watch?v=-P8djMKInCE
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="24" average="5.00" min="1" max="5"/>
-    <media:statistics views="2278"/>
+    <media:statistics views="2285"/>
    </media:community>
   </media:group>
  </entry>
@@ -165,7 +165,7 @@ https://www.youtube.com/watch?v=-P8djMKInCE
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="592" average="5.00" min="1" max="5"/>
-    <media:statistics views="24109"/>
+    <media:statistics views="24116"/>
    </media:community>
   </media:group>
  </entry>
@@ -205,7 +205,7 @@ https://www.youtube.com/watch?v=tzGySPDSKgk
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="28" average="5.00" min="1" max="5"/>
-    <media:statistics views="3801"/>
+    <media:statistics views="3802"/>
    </media:community>
   </media:group>
  </entry>
@@ -241,7 +241,7 @@ https://www.youtube.com/watch?v=tzGySPDSKgk
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="18" average="5.00" min="1" max="5"/>
-    <media:statistics views="2267"/>
+    <media:statistics views="2268"/>
    </media:community>
   </media:group>
  </entry>
@@ -268,7 +268,7 @@ https://www.youtube.com/watch?v=tzGySPDSKgk
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="807" average="5.00" min="1" max="5"/>
-    <media:statistics views="29514"/>
+    <media:statistics views="29516"/>
    </media:community>
   </media:group>
  </entry>
@@ -361,7 +361,7 @@ https://www.youtube.com/watch?v=tzGySPDSKgk
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="725" average="5.00" min="1" max="5"/>
-    <media:statistics views="30516"/>
+    <media:statistics views="30518"/>
    </media:community>
   </media:group>
  </entry>
@@ -478,7 +478,7 @@ https://www.youtube.com/watch?v=WU-QKkpHjv0
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="777" average="5.00" min="1" max="5"/>
-    <media:statistics views="29913"/>
+    <media:statistics views="29915"/>
    </media:community>
   </media:group>
  </entry>
