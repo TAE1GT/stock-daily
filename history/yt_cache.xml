@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
- <link rel="self" href="http://www.youtube.com/feeds/videos.xml?playlist_id=UUadSWH0pDXxEatvLHEHCWlg"/>
- <id>yt:playlist:UUadSWH0pDXxEatvLHEHCWlg</id>
- <yt:playlistId>UUadSWH0pDXxEatvLHEHCWlg</yt:playlistId>
- <yt:channelId>UCadSWH0pDXxEatvLHEHCWlg</yt:channelId>
- <title>Uploads from 한균수의 주식사용설명서</title>
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCadSWH0pDXxEatvLHEHCWlg"/>
+ <id>yt:channel:adSWH0pDXxEatvLHEHCWlg</id>
+ <yt:channelId>adSWH0pDXxEatvLHEHCWlg</yt:channelId>
+ <title>한균수의 주식사용설명서</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCadSWH0pDXxEatvLHEHCWlg"/>
  <author>
   <name>한균수의 주식사용설명서</name>
   <uri>https://www.youtube.com/channel/UCadSWH0pDXxEatvLHEHCWlg</uri>
  </author>
- <published>2020-02-23T08:00:00+00:00</published>
+ <published>2019-02-11T00:52:27+00:00</published>
  <entry>
   <id>yt:video:IkR_WjXJOwE</id>
   <yt:videoId>IkR_WjXJOwE</yt:videoId>
@@ -42,8 +42,8 @@ https://www.youtube.com/watch?v=r8VsALhgJ8U
 더넥스트3000, 한솔산은 유사투자자문업 신고 업체로서 개별적인 투자 자문 및 일임 업무를 수행하지 않습니다.
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
-    <media:starRating count="1" average="5.00" min="1" max="5"/>
-    <media:statistics views="103"/>
+    <media:starRating count="3" average="5.00" min="1" max="5"/>
+    <media:statistics views="147"/>
    </media:community>
   </media:group>
  </entry>
@@ -81,8 +81,8 @@ https://www.youtube.com/watch?v=r8VsALhgJ8U
 더넥스트3000, 한솔산은 유사투자자문업 신고 업체로서 개별적인 투자 자문 및 일임 업무를 수행하지 않습니다.
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
-    <media:starRating count="10" average="5.00" min="1" max="5"/>
-    <media:statistics views="1447"/>
+    <media:starRating count="12" average="5.00" min="1" max="5"/>
+    <media:statistics views="1475"/>
    </media:community>
   </media:group>
  </entry>
@@ -118,8 +118,8 @@ https://www.youtube.com/watch?v=r8VsALhgJ8U
 더넥스트3000, 한솔산은 유사투자자문업 신고 업체로서 개별적인 투자 자문 및 일임 업무를 수행하지 않습니다.
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
-    <media:starRating count="46" average="5.00" min="1" max="5"/>
-    <media:statistics views="4602"/>
+    <media:starRating count="47" average="5.00" min="1" max="5"/>
+    <media:statistics views="4625"/>
    </media:community>
   </media:group>
  </entry>
@@ -146,7 +146,7 @@ https://www.youtube.com/watch?v=r8VsALhgJ8U
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="609" average="5.00" min="1" max="5"/>
-    <media:statistics views="21901"/>
+    <media:statistics views="21976"/>
    </media:community>
   </media:group>
  </entry>
@@ -183,7 +183,7 @@ https://www.youtube.com/watch?v=BzmHGOzYCGw
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="26" average="5.00" min="1" max="5"/>
-    <media:statistics views="2180"/>
+    <media:statistics views="2172"/>
    </media:community>
   </media:group>
  </entry>
@@ -298,7 +298,7 @@ https://www.youtube.com/watch?v=5zZZpVEERNo
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="33" average="5.00" min="1" max="5"/>
-    <media:statistics views="3559"/>
+    <media:statistics views="3570"/>
    </media:community>
   </media:group>
  </entry>
@@ -338,7 +338,7 @@ https://commons.wikimedia.org/wiki/File:So_werden_Mikrochips_hergestellt.webm
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="25" average="5.00" min="1" max="5"/>
-    <media:statistics views="2451"/>
+    <media:statistics views="2449"/>
    </media:community>
   </media:group>
  </entry>
@@ -365,7 +365,7 @@ https://commons.wikimedia.org/wiki/File:So_werden_Mikrochips_hergestellt.webm
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="615" average="5.00" min="1" max="5"/>
-    <media:statistics views="24451"/>
+    <media:statistics views="24460"/>
    </media:community>
   </media:group>
  </entry>
@@ -402,7 +402,7 @@ https://www.youtube.com/watch?v=5zZZpVEERNo
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="48" average="5.00" min="1" max="5"/>
-    <media:statistics views="3710"/>
+    <media:statistics views="3711"/>
    </media:community>
   </media:group>
  </entry>
@@ -429,7 +429,7 @@ https://www.youtube.com/watch?v=5zZZpVEERNo
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="549" average="5.00" min="1" max="5"/>
-    <media:statistics views="22617"/>
+    <media:statistics views="22616"/>
    </media:community>
   </media:group>
  </entry>
@@ -467,7 +467,7 @@ https://www.youtube.com/watch?v=btfEYtRydl8
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="24" average="5.00" min="1" max="5"/>
-    <media:statistics views="2724"/>
+    <media:statistics views="2725"/>
    </media:community>
   </media:group>
  </entry>
@@ -532,7 +532,7 @@ https://www.youtube.com/watch?v=btfEYtRydl8
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="687" average="5.00" min="1" max="5"/>
-    <media:statistics views="26851"/>
+    <media:statistics views="26852"/>
    </media:community>
   </media:group>
  </entry>
