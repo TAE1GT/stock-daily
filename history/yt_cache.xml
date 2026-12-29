@@ -1,15 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
- <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCadSWH0pDXxEatvLHEHCWlg"/>
- <id>yt:channel:adSWH0pDXxEatvLHEHCWlg</id>
- <yt:channelId>adSWH0pDXxEatvLHEHCWlg</yt:channelId>
- <title>한균수의 주식사용설명서</title>
- <link rel="alternate" href="https://www.youtube.com/channel/UCadSWH0pDXxEatvLHEHCWlg"/>
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?playlist_id=UUadSWH0pDXxEatvLHEHCWlg"/>
+ <id>yt:playlist:UUadSWH0pDXxEatvLHEHCWlg</id>
+ <yt:playlistId>UUadSWH0pDXxEatvLHEHCWlg</yt:playlistId>
+ <yt:channelId>UCadSWH0pDXxEatvLHEHCWlg</yt:channelId>
+ <title>Uploads from 한균수의 주식사용설명서</title>
  <author>
   <name>한균수의 주식사용설명서</name>
   <uri>https://www.youtube.com/channel/UCadSWH0pDXxEatvLHEHCWlg</uri>
  </author>
- <published>2019-02-11T00:52:27+00:00</published>
+ <published>2020-02-23T08:00:00+00:00</published>
+ <entry>
+  <id>yt:video:IkR_WjXJOwE</id>
+  <yt:videoId>IkR_WjXJOwE</yt:videoId>
+  <yt:channelId>UCadSWH0pDXxEatvLHEHCWlg</yt:channelId>
+  <title>[주식] 코스피 2% 빠진 날, 오히려 오른 종목은?</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/IkR_WjXJOwE"/>
+  <author>
+   <name>한균수의 주식사용설명서</name>
+   <uri>https://www.youtube.com/channel/UCadSWH0pDXxEatvLHEHCWlg</uri>
+  </author>
+  <published>2026-12-29T03:10:20+00:00</published>
+  <updated>2026-12-29T03:10:21+00:00</updated>
+  <media:group>
+   <media:title>[주식] 코스피 2% 빠진 날, 오히려 오른 종목은?</media:title>
+   <media:content url="https://www.youtube.com/v/IkR_WjXJOwE?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/IkR_WjXJOwE/hqdefault.jpg" width="480" height="360"/>
+   <media:description>2026년 12월 28일 방송 기준
+
+코스피가 2% 넘게 빠진 날, 시가총액 상위에서는 셀트리온과 삼성에피스홀딩스 같은 바이오가 올랐습니다. 코스닥의 보로노이, 올릭스, 지아이이노베이션, 지투지바이오, 리가켐바이오, 에이비엘바이오, 알테오젠 흐름과 바이오 ETF 이야기도 함께 정리했습니다.
+
+본방송은 화면의 관련 동영상을 눌러주세요.
+채널 바로가기 @한균수의주식사용설명
+
+▶ 본방송 바로가기
+https://www.youtube.com/watch?v=r8VsALhgJ8U
+
+#바이오관련주 #코스피 #셀트리온 #삼성에피스홀딩스 #보로노이 #올릭스 #지아이이노베이션 #지투지바이오 #리가켐바이오 #에이비엘바이오 #알테오젠 #한균수 #쇼츠
+
+본 방송은 정보 제공을 목적으로 하며, 투자 판단 및 최종 결정에 대한 책임은 투자자 본인에게 있습니다.
+더넥스트3000, 한솔산은 유사투자자문업 신고 업체로서 개별적인 투자 자문 및 일임 업무를 수행하지 않습니다.
+특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
+   <media:community>
+    <media:starRating count="1" average="5.00" min="1" max="5"/>
+    <media:statistics views="103"/>
+   </media:community>
+  </media:group>
+ </entry>
  <entry>
   <id>yt:video:Ftlt6e3NQgY</id>
   <yt:videoId>Ftlt6e3NQgY</yt:videoId>
@@ -44,8 +81,8 @@ https://www.youtube.com/watch?v=r8VsALhgJ8U
 더넥스트3000, 한솔산은 유사투자자문업 신고 업체로서 개별적인 투자 자문 및 일임 업무를 수행하지 않습니다.
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
-    <media:starRating count="8" average="5.00" min="1" max="5"/>
-    <media:statistics views="1369"/>
+    <media:starRating count="10" average="5.00" min="1" max="5"/>
+    <media:statistics views="1447"/>
    </media:community>
   </media:group>
  </entry>
@@ -82,7 +119,7 @@ https://www.youtube.com/watch?v=r8VsALhgJ8U
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="46" average="5.00" min="1" max="5"/>
-    <media:statistics views="4538"/>
+    <media:statistics views="4602"/>
    </media:community>
   </media:group>
  </entry>
@@ -108,8 +145,8 @@ https://www.youtube.com/watch?v=r8VsALhgJ8U
 더넥스트3000, 한솔산은 유사투자자문업 신고 업체로서 개별적인 투자 자문 및 일임 업무를 수행하지 않습니다.
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
-    <media:starRating count="607" average="5.00" min="1" max="5"/>
-    <media:statistics views="21661"/>
+    <media:starRating count="609" average="5.00" min="1" max="5"/>
+    <media:statistics views="21901"/>
    </media:community>
   </media:group>
  </entry>
@@ -146,7 +183,7 @@ https://www.youtube.com/watch?v=BzmHGOzYCGw
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="26" average="5.00" min="1" max="5"/>
-    <media:statistics views="2172"/>
+    <media:statistics views="2180"/>
    </media:community>
   </media:group>
  </entry>
@@ -261,7 +298,7 @@ https://www.youtube.com/watch?v=5zZZpVEERNo
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="33" average="5.00" min="1" max="5"/>
-    <media:statistics views="3554"/>
+    <media:statistics views="3559"/>
    </media:community>
   </media:group>
  </entry>
@@ -301,7 +338,7 @@ https://commons.wikimedia.org/wiki/File:So_werden_Mikrochips_hergestellt.webm
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="25" average="5.00" min="1" max="5"/>
-    <media:statistics views="2446"/>
+    <media:statistics views="2451"/>
    </media:community>
   </media:group>
  </entry>
@@ -328,7 +365,7 @@ https://commons.wikimedia.org/wiki/File:So_werden_Mikrochips_hergestellt.webm
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="615" average="5.00" min="1" max="5"/>
-    <media:statistics views="24446"/>
+    <media:statistics views="24451"/>
    </media:community>
   </media:group>
  </entry>
@@ -392,7 +429,7 @@ https://www.youtube.com/watch?v=5zZZpVEERNo
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="549" average="5.00" min="1" max="5"/>
-    <media:statistics views="22616"/>
+    <media:statistics views="22617"/>
    </media:community>
   </media:group>
  </entry>
@@ -430,7 +467,7 @@ https://www.youtube.com/watch?v=btfEYtRydl8
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="24" average="5.00" min="1" max="5"/>
-    <media:statistics views="2725"/>
+    <media:statistics views="2724"/>
    </media:community>
   </media:group>
  </entry>
@@ -495,47 +532,7 @@ https://www.youtube.com/watch?v=btfEYtRydl8
 특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
    <media:community>
     <media:starRating count="687" average="5.00" min="1" max="5"/>
-    <media:statistics views="26849"/>
-   </media:community>
-  </media:group>
- </entry>
- <entry>
-  <id>yt:video:6i1zWEWxEJE</id>
-  <yt:videoId>6i1zWEWxEJE</yt:videoId>
-  <yt:channelId>UCadSWH0pDXxEatvLHEHCWlg</yt:channelId>
-  <title>[주식] 프로티나 다음 뒤늦게 뛴 종목은?</title>
-  <link rel="alternate" href="https://www.youtube.com/shorts/6i1zWEWxEJE"/>
-  <author>
-   <name>한균수의 주식사용설명서</name>
-   <uri>https://www.youtube.com/channel/UCadSWH0pDXxEatvLHEHCWlg</uri>
-  </author>
-  <published>2026-12-19T11:00:01+00:00</published>
-  <updated>2026-12-23T01:44:52+00:00</updated>
-  <media:group>
-   <media:title>[주식] 프로티나 다음 뒤늦게 뛴 종목은?</media:title>
-   <media:content url="https://www.youtube.com/v/6i1zWEWxEJE?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
-   <media:thumbnail url="https://i3.ytimg.com/vi/6i1zWEWxEJE/hqdefault.jpg" width="480" height="360"/>
-   <media:description>2026년 12월 18일 본방송 기준
-
-바이오주 강세 속에서 그동안 소외됐던 종목들까지 움직이기 시작했습니다.
-
-프로티나, 큐리오시스, 토모큐브의 주가 흐름을 살펴봅니다.
-
-다른 의료 AI 관련주가 궁금하시다면 본방송에서 확인해 보세요.
-
-▶ 본방송 다시보기
-https://www.youtube.com/watch?v=kMxqKI3djnY
-
-#프로티나 #큐리오시스 #토모큐브 #바이오주 #의료AI #바이오관련주 #한균수 #쇼츠 #루닛 
-
-본 방송은 정보 제공을 목적으로 하며, 투자 판단 및 최종 결정에 대한 책임은 투자자 본인에게 있습니다.
-
-더넥스트3000, 한솔산은 유사투자자자문업 신고 업체로서 개별적인 투자 자문 및 일임 업무를 수행하지 않습니다.
-
-특정 종목에 대한 언급은 매수·매도 추천이 아닙니다.</media:description>
-   <media:community>
-    <media:starRating count="17" average="5.00" min="1" max="5"/>
-    <media:statistics views="3276"/>
+    <media:statistics views="26851"/>
    </media:community>
   </media:group>
  </entry>
